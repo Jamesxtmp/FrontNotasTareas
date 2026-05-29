@@ -5,19 +5,17 @@ import com.google.gson.annotations.SerializedName
 data class Tarea(
     @SerializedName("_id")
     val id: String? = null,
-
-    @SerializedName("tituloTarea")
+    
+    val tipoRegistro: String = "tarea",
+    
+    // El backend espera "titulo" para validar, aunque en el GET devuelva ambos.
     val titulo: String,
-
-    @SerializedName("descripcionTarea")
-    val descripcion: String,
-
-    @SerializedName("categoriaTarea")
-    val categoria: String,
-
-    @SerializedName("prioridadTarea")
-    val prioridad: String,
-
-
-    val timestamp: Long = System.currentTimeMillis()
+    
+    // El backend espera "contenido" para validar.
+    val contenido: String,
+    
+    val estado: String = "Pendiente",
+    val fechaHora: String? = null,
+    val categoria: String? = null,
+    val prioridad: String? = null
 )
